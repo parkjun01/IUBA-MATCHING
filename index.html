@@ -2,13 +2,13 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>충북대 IUBA 전도짝 매칭</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
     <!-- 앱 설치(PWA) -->
     <link rel="manifest" href="/manifest.webmanifest">
-    <meta name="theme-color" content="#f2f4f6">
+    <meta name="theme-color" content="#4f46e5">
     <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -47,45 +47,45 @@
   </div>
 
   <div class="home-actions">
-    <button class="btn btn-start" onclick="startMatching()">랜덤 매칭</button>
-    <button class="btn btn-manual" onclick="openManualMode()">직접 배정</button>
+    <button class="btn btn-start" onclick="startMatching()">🎯 랜덤 매칭</button>
+    <button class="btn btn-manual" onclick="openManualMode()">✏️ 직접 배정</button>
   </div>
-  <button class="btn-admin-entry" onclick="openAdminLogin()"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg> 관리자 페이지</button>
+  <button class="btn-admin-entry" onclick="openAdminLogin()">⚙️ 관리자 페이지</button>
 </div>
 
 <!-- ===== 관리자 페이지 ===== -->
 <div id="page-admin" class="page">
   <div class="page-header">
-    <button class="btn-back" onclick="showPage('page-home')"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>뒤로</button>
+    <button class="btn-back" onclick="showPage('page-home')">← 뒤로</button>
     <h2>관리자 페이지</h2>
     <div></div>
   </div>
   <p class="page-desc">멤버와 장소 데이터를 관리합니다.</p>
   <div class="admin-grid">
     <button class="admin-btn" onclick="showPage('page-required')">
-      <span class="admin-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+      <span class="admin-icon">👥</span>
       <span>고정 멤버 관리</span>
     </button>
     <button class="admin-btn" onclick="showPage('page-optional')">
-      <span class="admin-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+      <span class="admin-icon">👤</span>
       <span>유동 멤버 관리</span>
     </button>
     <button class="admin-btn" onclick="showPage('page-venues')">
-      <span class="admin-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+      <span class="admin-icon">📍</span>
       <span>장소 관리</span>
     </button>
     <button class="admin-btn" onclick="openManualMode()">
-      <span class="admin-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+      <span class="admin-icon">✏️</span>
       <span>직접 배정</span>
     </button>
   </div>
-  <button class="btn-change-pw" onclick="openChangePw()">비밀번호 변경</button>
+  <button class="btn-change-pw" onclick="openChangePw()">🔒 비밀번호 변경</button>
 </div>
 
 <!-- ===== 고정 멤버 관리 ===== -->
 <div id="page-required" class="page">
   <div class="page-header">
-    <button class="btn-back" onclick="showPage('page-admin')"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>뒤로</button>
+    <button class="btn-back" onclick="showPage('page-admin')">← 뒤로</button>
     <h2>고정 멤버 관리</h2>
     <button class="btn btn-sm btn-primary" onclick="openMemberModal('required')">+ 추가</button>
   </div>
@@ -100,7 +100,7 @@
 <!-- ===== 유동 멤버 관리 ===== -->
 <div id="page-optional" class="page">
   <div class="page-header">
-    <button class="btn-back" onclick="showPage('page-admin')"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>뒤로</button>
+    <button class="btn-back" onclick="showPage('page-admin')">← 뒤로</button>
     <h2>유동 멤버 관리</h2>
     <button class="btn btn-sm btn-primary" onclick="openMemberModal('optional')">+ 추가</button>
   </div>
@@ -115,7 +115,7 @@
 <!-- ===== 장소 관리 ===== -->
 <div id="page-venues" class="page">
   <div class="page-header">
-    <button class="btn-back" onclick="showPage('page-admin')"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>뒤로</button>
+    <button class="btn-back" onclick="showPage('page-admin')">← 뒤로</button>
     <h2>장소 관리</h2>
     <button class="btn btn-sm btn-primary" onclick="openVenueModal()">+ 추가</button>
   </div>
@@ -130,13 +130,13 @@
 <!-- ===== 매칭 대상 확인 ===== -->
 <div id="page-confirm" class="page">
   <div class="page-header">
-    <button class="btn-back" onclick="showPage('page-home')"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>뒤로</button>
+    <button class="btn-back" onclick="showPage('page-home')">← 뒤로</button>
     <h2>매칭 대상 확인</h2>
   </div>
   <p class="page-desc">이번 회차 매칭 인원입니다. 제외 버튼으로 특정 인원을 이번 회차에서만 제외할 수 있습니다.</p>
   <div id="confirm-list" class="card-list"></div>
   <div id="combo-count" class="combo-info"></div>
-  <button class="btn btn-start" onclick="startAnimation()">뽑기 시작</button>
+  <button class="btn btn-start" onclick="startAnimation()">🎰 뽑기 시작!</button>
   <div style="height:40px"></div>
 </div>
 
@@ -151,9 +151,9 @@
 <!-- ===== 결과 ===== -->
 <div id="page-results" class="page">
   <div class="page-header">
-    <button class="btn-back" onclick="goHome()"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>처음으로</button>
-    <h2>매칭 결과</h2>
-    <button class="btn btn-sm btn-secondary" onclick="restartMatching()">다시 뽑기</button>
+    <button class="btn-back" onclick="goHome()">← 처음으로</button>
+    <h2>매칭 결과 🎉</h2>
+    <button class="btn btn-sm btn-secondary" onclick="restartMatching()">🔄 다시 뽑기</button>
   </div>
   <div id="results-list" class="results-list"></div>
   <div style="height:40px"></div>
@@ -221,7 +221,7 @@
 <!-- ===== 직접 배정 ===== -->
 <div id="page-manual" class="page">
   <div class="page-header">
-    <button class="btn-back" onclick="showPage('page-admin')"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>뒤로</button>
+    <button class="btn-back" onclick="showPage('page-admin')">← 뒤로</button>
     <h2>직접 배정</h2>
     <button class="btn btn-sm btn-primary" onclick="addManualTeam()">+ 팀 추가</button>
   </div>
@@ -234,14 +234,14 @@
 
   <div id="manual-teams" class="manual-teams"></div>
 
-  <button class="btn btn-start" onclick="finalizeManual()">확정하고 나머지 랜덤 배정</button>
+  <button class="btn btn-start" onclick="finalizeManual()">🎰 확정 + 나머지 랜덤 배정</button>
   <div style="height:40px"></div>
 </div>
 
 <!-- ===== 나머지 팀 구성 선택 ===== -->
 <div id="page-combo-pick" class="page">
   <div class="page-header">
-    <button class="btn-back" onclick="showPage('page-manual')"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>뒤로</button>
+    <button class="btn-back" onclick="showPage('page-manual')">← 뒤로</button>
     <h2>팀 구성 방식 선택</h2>
     <div></div>
   </div>
@@ -285,7 +285,7 @@
 <!-- ===== 관리자 로그인 모달 ===== -->
 <div id="modal-admin-login" class="modal-overlay">
   <div class="modal">
-    <h3>관리자 확인</h3>
+    <h3>🔐 관리자 확인</h3>
     <form id="form-admin-login" onsubmit="submitAdminLogin(event)">
       <div class="form-group">
         <label>비밀번호</label>
@@ -304,7 +304,7 @@
 <!-- ===== 비밀번호 변경 모달 ===== -->
 <div id="modal-change-pw" class="modal-overlay" onclick="onOverlayClick(event,'modal-change-pw')">
   <div class="modal">
-    <h3>비밀번호 변경</h3>
+    <h3>🔒 비밀번호 변경</h3>
     <form id="form-change-pw" onsubmit="submitChangePw(event)">
       <div class="form-group">
         <label>현재 비밀번호</label>
