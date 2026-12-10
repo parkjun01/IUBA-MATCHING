@@ -169,12 +169,12 @@ function renderVenues() {
 // HTML 생성 헬퍼
 // ============================================================
 function memberCardHTML(m, type) {
-  const icon = m.gender === 'male' ? '👦' : '👧';
+  const icon = esc(String(m.name).trim().charAt(0));
   const gTag = m.gender === 'male'
     ? '<span class="tag tag-m">남</span>'
     : '<span class="tag tag-f">여</span>';
   const rTag = m.role !== '일반' ? `<span class="tag tag-role">${m.role}</span>` : '';
-  const cTag = m.hasCar ? '<span class="tag tag-car">🚗 차량</span>' : '';
+  const cTag = m.hasCar ? '<span class="tag tag-car">차량</span>' : '';
   return `
     <div class="member-card">
       <div class="avatar ${m.gender}">${icon}</div>
@@ -183,20 +183,20 @@ function memberCardHTML(m, type) {
         <div class="tags">${gTag}${rTag}${cTag}</div>
       </div>
       <div class="card-actions">
-        <button class="btn-icon" onclick="openMemberEdit('${m.id}','${type}')">✏️</button>
-        <button class="btn-icon" onclick="deleteMember('${m.id}','${type}')">🗑️</button>
+        <button class="btn-icon" onclick="openMemberEdit('${m.id}','${type}')" aria-label="수정"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+        <button class="btn-icon" onclick="deleteMember('${m.id}','${type}')" aria-label="삭제"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
       </div>
     </div>`;
 }
 function optionalCardHTML(m) {
-  const icon = m.gender === 'male' ? '👦' : '👧';
+  const icon = esc(String(m.name).trim().charAt(0));
   const gTag = m.gender === 'male'
     ? '<span class="tag tag-m">남</span>'
     : '<span class="tag tag-f">여</span>';
   const rTag = m.role !== '일반' ? `<span class="tag tag-role">${m.role}</span>` : '';
-  const cTag = m.hasCar ? '<span class="tag tag-car">🚗 차량</span>' : '';
+  const cTag = m.hasCar ? '<span class="tag tag-car">차량</span>' : '';
   const onClass = m.attending ? 'on' : '';
-  const onText  = m.attending ? '✅ 이번 참석' : '이번 참석';
+  const onText  = m.attending ? '참석 중' : '이번 참석';
   return `
     <div class="member-card">
       <div class="avatar ${m.gender}">${icon}</div>
@@ -206,13 +206,13 @@ function optionalCardHTML(m) {
       </div>
       <div class="card-actions">
         <button class="toggle-attend ${onClass}" onclick="toggleAttend('${m.id}')">${onText}</button>
-        <button class="btn-icon" onclick="openMemberEdit('${m.id}','optional')">✏️</button>
-        <button class="btn-icon" onclick="deleteMember('${m.id}','optional')">🗑️</button>
+        <button class="btn-icon" onclick="openMemberEdit('${m.id}','optional')" aria-label="수정"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+        <button class="btn-icon" onclick="deleteMember('${m.id}','optional')" aria-label="삭제"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
       </div>
     </div>`;
 }
 function venueCardHTML(v, idx, total) {
-  const icon = v.requiresCar ? '🚗📍' : '📍';
+  const icon = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
   const cTag = v.requiresCar ? '<span class="tag tag-car">차량 필요</span>' : '';
   return `
     <div class="venue-card">
@@ -227,8 +227,8 @@ function venueCardHTML(v, idx, total) {
           <button class="btn-order" onclick="moveVenueUp('${v.id}')" ${idx === 0 ? 'disabled' : ''}>▲</button>
           <button class="btn-order" onclick="moveVenueDown('${v.id}')" ${idx === total - 1 ? 'disabled' : ''}>▼</button>
         </div>
-        <button class="btn-icon" onclick="openVenueEdit('${v.id}')">✏️</button>
-        <button class="btn-icon" onclick="deleteVenue('${v.id}')">🗑️</button>
+        <button class="btn-icon" onclick="openVenueEdit('${v.id}')" aria-label="수정"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+        <button class="btn-icon" onclick="deleteVenue('${v.id}')" aria-label="삭제"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
       </div>
     </div>`;
 }
@@ -257,7 +257,7 @@ function getAllCandidates() {
 function renderConfirm() {
   const all = getAllCandidates();
   document.getElementById('confirm-list').innerHTML = all.map(m => {
-    const icon = m.gender === 'male' ? '👦' : '👧';
+    const icon = esc(String(m.name).trim().charAt(0));
     const gTag = m.gender === 'male'
       ? '<span class="tag tag-m">남</span>'
       : '<span class="tag tag-f">여</span>';
@@ -849,7 +849,7 @@ function spinReel(reel, win, nameList, target, gender, duration, onDone) {
 function revealTeam({ members }, no) {
   playReveal();
   const membersHTML = members.map(m => {
-    const icon = m.gender === 'male' ? '👦' : '👧';
+    const icon = esc(String(m.name).trim().charAt(0));
     return `<span class="name-pill name-pill-${m.gender}">${icon} ${esc(m.name)}</span>`;
   }).join('');
   const card = document.createElement('div');
@@ -962,8 +962,8 @@ function renderResults() {
   const hasRandom = _manualCount > 0 && matchResult.length > _manualCount;
   document.getElementById('results-list').innerHTML = matchResult.map(({ members, venue }, i) => {
     const membersHTML = members.map(m => {
-      const icon = m.gender === 'male' ? '👦' : '👧';
-      return `<div class="result-member">${icon} <strong>${esc(m.name)}</strong></div>`;
+      const icon = esc(String(m.name).trim().charAt(0));
+      return `<div class="result-member"><span class="g-dot ${m.gender}"></span><strong>${esc(m.name)}</strong></div>`;
     }).join('');
     const venueHTML = venue
       ? `<button class="result-venue result-venue-btn" onclick="pickResultVenue(${i})">
@@ -999,7 +999,7 @@ function openVenuePicker(callback) {
   _venuePick_cb = callback;
   const venues = [{ id: '__none__', name: '미배정', requiresCar: false }, ...db.venues];
   document.getElementById('venue-pick-list').innerHTML = venues.map(v =>
-    `<button class="pick-item" onclick="applyVenuePick('${v.id}')">📍 ${esc(v.name)}${v.requiresCar ? ' 🚗' : ''}</button>`
+    `<button class="pick-item" onclick="applyVenuePick('${v.id}')">${esc(v.name)}${v.requiresCar ? ' 🚗' : ''}</button>`
   ).join('');
   openModal('modal-venue-pick');
 }
